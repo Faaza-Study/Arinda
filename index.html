@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You 💙</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #f1f5ff;
+    background:
+        radial-gradient(ellipse at top, #263c65 0%, transparent 55%),
+        linear-gradient(145deg, #071426, #101f3d, #182b4b);
+    overflow-x: hidden;
+}
+
+.stars span {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: #dce8ff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+    opacity: .5;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .2; }
+    50% { opacity: .9; }
+}
+
+.card {
+    display: none;
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 28px;
+    text-align: center;
+    background: rgba(220, 232, 255, .07);
+    border: 1px solid rgba(220, 232, 255, .18);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+}
+
+.card.active {
+    display: block;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    color: #e4eaff;
+    margin-bottom: 25px;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #e0e8fa;
+    white-space: pre-line;
+    margin: 20px 0 28px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(220, 232, 255, .3);
+    background: rgba(255, 255, 255, .08);
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+    margin: 15px 0;
+}
+
+input::placeholder {
+    color: #aebbd3;
+}
+
+button {
+    padding: 13px 25px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 30px;
+    color: #14213b;
+    background: linear-gradient(135deg, #e8edff, #b9c9e9);
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(210, 225, 255, .2);
+}
+
+.hint {
+    color: #b9c9e9;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.error {
+    color: #ffb8c5;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #91a6ca;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- HALAMAN 1 -->
+<div class="card active page" id="page1">
+    <h1>A Little Surprise 💙</h1>
+
+    <div class="message">
+aku ada buat sesuatu untuk kakak,
+tapi supaya bisa ke halaman selanjutnya
+kakak harus isi sandi dulu yaa,
+
+nih isi di bawah 👇
+    </div>
+
+    <input type="password" id="password"
+    placeholder="Masukkan sandi...">
+
+    <div class="hint">
+        Petunjuk: tanggal lahir adek mu 6 digit
+    </div>
+
+    <p class="error" id="error"></p>
+
+    <button onclick="checkPassword()">Buka kejutan ✨</button>
+
+    <div class="footer">A LITTLE SURPRISE</div>
+</div>
+
+<!-- HALAMAN 2 -->
+<div class="card page" id="page2">
+    <h1>Hehehe... 💙</h1>
+
+    <div class="message">
+Nahhhh... Eeeee... Apa yaaaa,
+
+Semenjak datang kesini perasaan jadi aman, damai tenteram lahh.
+
+Senang banget ketemu sama orang yang paham tentang aku.
+
+Udah ketemu Rijal, kakak...
+
+Pokoknya suasana hati ku nyaman banget lahhh... 💙
+    </div>
+
+    <button onclick="goToPage(3)">Selanjutnya →</button>
+    <div class="footer">A LITTLE SURPRISE</div>
+</div>
+
+<!-- HALAMAN 3 -->
+<div class="card page" id="page3">
+    <h1>Terus Terang Aja...</h1>
+
+    <div class="message">
+Terus terang aja...
+
+Aku gamau pulang dulu, aku belum puas banget ceritaan sama Rijal dan kakak...
+
+Tapi, karena rezeki nya cuma sebentar, jadi...
+
+Mau gamau kita misah lagi. 💙
+    </div>
+
+    <button onclick="goToPage(4)">Selanjutnya →</button>
+    <div class="footer">A LITTLE SURPRISE</div>
+</div>
+
+<!-- HALAMAN 4 -->
+<div class="card page" id="page4">
+    <h1>Jujur...</h1>
+
+    <div class="message">
+Jujur aku senang banget kepalaku di elus, senangnya ga kepalang...
+
+Sebetulnya aku pengennya ga cuma di elus, aku pengennya meluk kakak, tapi dalam pikirku "aku gaada hak buat itu".
+
+Tapi jujur...
+
+Aku pengen meluk kakak, terus kakak ngelus punggungku, aku juga meluk kakak sambil ngelus punggung kakak.
+
+Siapa coba yang ga kangen karena pisah selama 3 tahun?
+
+Kakak aja kangen apalagi aku... 💙
+    </div>
+
+    <button onclick="goToPage(5)">Selanjutnya →</button>
+    <div class="footer">A LITTLE SURPRISE</div>
+</div>
+
+<!-- HALAMAN 5 -->
+<div class="card page" id="page5">
+    <h1>Cerita Kakak...</h1>
+
+    <div class="message">
+Selama aku dengerin cerita kakak, aku senang banget dengarnya, karena ga pernah dengar suara kakak lagi secara langsung, cuma dengerin lewat voice not. Makanya aku senang banget...
+
+Cerita kakak semuanya keren, kek kece gimana gitu...
+
+Seindah itu SMA di pusat yaa...
+
+Keknya kalo kita bareng disini makin keren ASEEKKKKK...
+
+Siapa namanya tadi? Kholis? Keknya anaknya keren, pengen kenalan.
+
+Setidaknya kakak nyaman sama temen kakak disini.
+
+Tapi jangan sampe lupa sama aku dan yang lainnya.
+
+Awas aja kalau sampai lupa, nanti aku tagih waktu cerita kita lagi wkwkwk... 💙
+    </div>
+
+    <button onclick="goToPage(6)">Selanjutnya →</button>
+    <div class="footer">A LITTLE SURPRISE</div>
+</div>
+
+<!-- HALAMAN 6 -->
+<div class="card page" id="page6">
+    <h1>Sebelum Tahun Berganti... 💙</h1>
+
+    <div class="message">
+Sekarang udah mau tahun baru...
+
+Jadi aku minta maaf kalo aku sering ngerepotin kakak karena cerita ku...
+
+Maaf juga kalo aku sering ga jelas ke kakak. Soalnya sikap ku kek gini cuma ke kakak aja...
+
+Aku percaya sepenuhnya ke kakak, sayang banget sama kakak...
+
+Makanya aku kek gitu ke kakak, jadi kakak jangan sungkan kalo ada sesuatu ke aku, kayak aku ke kakak aja, jadi samaan 😅
+    </div>
+
+    <button onclick="goToPage(7)">Selanjutnya →</button>
+    <div class="footer">WITH LOVE · 2026</div>
+</div>
+
+<!-- HALAMAN 7: PESAN TERAKHIR -->
+<div class="card page" id="page7">
+    <h1>Yang Terakhir... ❤️</h1>
+
+    <div class="message">
+Yang terakhir...
+
+Makasih ya, Kak, udah mau jadi tempat ku cerita selama ini.
+
+Maaf kalau aku kadang banyak ngeluh, banyak cerita, atau mungkin suka bikin kakak capek.
+
+Jujur, aku bersyukur banget bisa kenal kakak.
+
+Di antara banyak orang, kakak jadi salah satu orang yang paling aku percaya.
+
+Semoga tahun depan dan tahun-tahun berikutnya kita tetap sedekat ini ya, Kak.
+
+Jangan bosen jadi kakak ku yaaa❤️
+    </div>
+
+    <div style="font-size: 35px; margin: 20px 0;">
+        💙 ✨ ❤️ ✨ 💙
+    </div>
+
+    <div class="footer">WITH LOVE · 2026</div>
+</div>
+
+<script>
+// Membuat bintang-bintang
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 45; i++) {
+    const star = document.createElement("span");
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    stars.appendChild(star);
+}
+
+// Mengecek sandi
+function checkPassword() {
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    if (password === "290908") {
+        goToPage(2);
+    } else {
+        error.textContent =
+            "Eitss, sandinya belum tepat. Coba lagi yaa 💙";
+    }
+}
+
+// Berpindah halaman
+function goToPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Enter untuk membuka sandi
+document.getElementById("password")
+.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+});
+</script>
+
+</body>
+</html>
